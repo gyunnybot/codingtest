@@ -31,10 +31,10 @@ import java.util.PriorityQueue;
 
 public class Main {
     static CustomScanner cs = new CustomScanner();
+    static StringBuilder sb = new StringBuilder();
+    static List<Node>[] adj;
     static int vertex, edge, start;
     static int[] d;
-    static List<Node>[] adj;
-    static StringBuilder sb = new StringBuilder();
 
     public static void main(String[] args) throws IOException {
         vertex = cs.nextInt(); // 정점의 개수
@@ -123,7 +123,7 @@ public class Main {
     // }
 
     static class CustomScanner {
-        private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         private StringTokenizer st;
 
         String next() throws IOException {

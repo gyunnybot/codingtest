@@ -2,9 +2,9 @@
 
 ### 트리, 그래프에서 많이 쓰이는 연결리스트 배열(2차원)
 ```java
-List<Integer>[] adj = new ArrayList[n];
+List<Integer>[] adj = new ArrayList[n]; // 배열을 ArrayList로 만든다 -> n개로 복제할 때 <>() 빼고 [n]을 붙인다
 
-// init 필수 (매우 중요)
+// init 필수 (매우 중요. 이것 때문에 코테 떨어진 적 있음)
 for (int i = 0; i < n; i++) {
     adj[i] = new ArrayList<>();
 }
@@ -20,9 +20,9 @@ adj[i].remove(adj[i].size() - 1); // 가장 마지막 원소 제거
 ```java
 public class Main {
     static CustomScanner cs = new CustomScanner();
-    static int n, m, ret;
     static List<Integer>[] adj = new ArrayList[1001];
     static boolean[] visited = new boolean[1001];
+    static int n, m, ret;
 
     public static void main(String[] args) throws IOException {
         n = cs.nextInt();
@@ -70,7 +70,7 @@ public class Main {
     }
 
     static class CustomScanner {
-        private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         private StringTokenizer st;
 
         String next() throws IOException {
@@ -105,9 +105,9 @@ import java.util.*;
 
 public class Main {
     static CustomScanner cs = new CustomScanner();
-    static int n, m, st;
     static ArrayList<Integer>[] adj = new ArrayList[1001];
     static boolean[] visited = new boolean[1001];
+    static int n, m, st;
     static StringBuilder sb = new StringBuilder();
 
     public static void main(String[] args) throws IOException {
@@ -180,7 +180,7 @@ public class Main {
     }
 
     static class CustomScanner {
-        private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         private StringTokenizer st;
 
         String next() throws IOException {
@@ -215,10 +215,10 @@ import java.util.*;
 
 public class Main {
     static CustomScanner cs = new CustomScanner();
-    static int n;
     static ArrayList<Integer>[] adj = new ArrayList[100001];
     static boolean[] visited = new boolean[100001];
     static int[] parent = new int[100001];
+    static int n;
 
     public static void main(String[] args) throws IOException {
         n = cs.nextInt();
@@ -255,7 +255,7 @@ public class Main {
     }
 
     static class CustomScanner {
-        private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         private StringTokenizer st;
 
         String next() throws IOException {
@@ -343,7 +343,7 @@ public class Main {
     }
 
     static class CustomScanner {
-        private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         private StringTokenizer st;
 
         String next() throws IOException {

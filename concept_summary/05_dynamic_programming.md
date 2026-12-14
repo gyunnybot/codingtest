@@ -1,6 +1,6 @@
 # 다이나믹 프로그래밍
 
-재귀 방식으로 구현했는데 시간복잡도가 걸릴 때, 배열에 이전 상태의 값을 저장해서 중복되는 연산없이 O(1)로 이전 값을 가져오는 발상
+재귀 방식으로 구현했는데 시간복잡도가 걸릴 때, 배열에 이전 상태의 값을 저장해서 반복 연산없이 O(1)로 이전 값을 가져오는 발상
 
 완전 탐색>재귀>DP 순으로 접근한다. 입력값을 보고 시간복잡도 계산하기
 
@@ -10,7 +10,7 @@
 
 <br>
 
-### 쉬운 dp
+### 쉬운 dp (무조건 바텀업)
 1. 문제를 분석해서 점화식을 도출하자. 경험 상 dp[1], dp[2], dp[3]을 노가다로 구한 후 이들 간의 관계를 살펴보면 규칙을 발견하게 되고, 이를 점화식으로 표현하면 된다(자동으로 바텀업 방식이 된다).
 2. 점화식을 기반으로 dp 테이블 내 값을 채운다. 이후 특정 n에 대한 dp를 반환한다.
 
@@ -38,13 +38,13 @@
         static int ret = Integer.MIN_VALUE;
 
         public static void main(String[] args) throws IOException {
-            CustomScanner sc = new CustomScanner();
+            CustomScanner cs = new CustomScanner();
 
-            n = sc.nextInt();
+            n = cs.nextInt();
 
             for (int i = 0; i < n; i++) {
-                t[i] = sc.nextInt();
-                p[i] = sc.nextInt();
+                t[i] = cs.nextInt();
+                p[i] = cs.nextInt();
             }
 
             recur(0, 0);
@@ -67,7 +67,7 @@
         }
 
         static class CustomScanner {
-            private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             private StringTokenizer st;
 
             String next() throws IOException {
@@ -105,23 +105,23 @@
         static int[] dp = new int[16];
 
         public static void main(String[] args) throws IOException {
-            CustomScanner sc = new CustomScanner();
+            CustomScanner cs = new CustomScanner();
 
-            n = sc.nextInt();
+            n = cs.nextInt();
 
             for (int i = 0; i < n; i++) {
-                t[i] = sc.nextInt();
-                p[i] = sc.nextInt();
+                t[i] = cs.nextInt();
+                p[i] = cs.nextInt();
             }
 
-            // 상담이 무보수라면 방문해도 0이다. 구별을 위해 DP 배열을 -1로 초기화
+            // 상담이 무보수라면 방문해도 0이다. recur에서 구별을 위해 DP 배열을 -1로 초기화
             Arrays.fill(dp, -1);
 
             System.out.println(recur(0));
         }
 
         static int recur(int day) {
-            // 퇴사일을 넘어가면 선택 불가능하므로 매우 작은 값 반환
+            // 퇴사일을 넘어가면 선택 불가능하므로 매우 작은 값을 반환해 패널티
             if (day > n) {
                 return Integer.MIN_VALUE;
             }
@@ -143,7 +143,7 @@
         }
 
         static class CustomScanner {
-            private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             private StringTokenizer st;
 
             String next() throws IOException {
@@ -181,21 +181,21 @@
         static int[] dp = new int[16];
 
         public static void main(String[] args) throws IOException {
-            CustomScanner sc = new CustomScanner();
+            CustomScanner cs = new CustomScanner();
 
-            n = sc.nextInt();
+            n = cs.nextInt();
             
             for (int i = 0; i < n; i++) {
-                t[i] = sc.nextInt();
-                p[i] = sc.nextInt();
+                t[i] = cs.nextInt();
+                p[i] = cs.nextInt();
             }
 
             // 바텀업은 "이 칸이 계산되었는지"를 확인할 필요가 없으므로, -1 초기화 불필요
             for (int idx = n - 1; idx >= 0; idx--) {
-                // 1. 해당 날짜에 상담을 하지 않는 경우로 가정 후, 다음날(idx + 1)의 값인 0을 가져옴
+                // 1. 우선 해당 날짜에 상담을 하지 않는 경우로 가정 후, 다음날(idx + 1)의 값과 비교
                 dp[idx] = Math.max(dp[idx], dp[idx + 1]);
 
-                // 2. 해당 날짜에 상담이 가능한 경우, 상담이 끝나는 날(idx + t[idx])의 수익 + 현재 수익으로 변경
+                // 2. 해당 날짜에 상담이 가능한 경우, 상담이 끝나는 날(idx + t[idx])과 현재 날짜에서의 dp값 비교
                 if (idx + t[idx] <= n) {
                     dp[idx] = Math.max(dp[idx], dp[idx + t[idx]] + p[idx]);
                 }
@@ -205,7 +205,7 @@
         }
 
         static class CustomScanner {
-            private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             private StringTokenizer st;
 
             String next() throws IOException {
@@ -246,14 +246,14 @@
         static int ret = Integer.MIN_VALUE;
 
         public static void main(String[] args) throws IOException {
-            CustomScanner sc = new CustomScanner();
+            CustomScanner cs = new CustomScanner();
 
-            n = sc.nextInt();
-            k = sc.nextInt();
+            n = cs.nextInt();
+            k = cs.nextInt();
 
             for (int i = 0; i < n; i++) {
-                w[i] = sc.nextInt();
-                v[i] = sc.nextInt();
+                w[i] = cs.nextInt();
+                v[i] = cs.nextInt();
             }
 
             for (int i = 0; i < 101; i++) {
@@ -265,10 +265,10 @@
 
         static int recur(int idx, int weight) {
             if (weight > k) {
-                return Integer.MIN_VALUE;
+                return Integer.MIN_VALUE; // 패널티
             }
 
-            if (idx == n) { // n - 1에서 weight > k이라면 return 0 우선 반환 시 문제 발생. 후순위 조건으로 배치
+            if (idx == n) { // n - 1에서 weight > k이라면 idx로 return 0 우선 반환 시 오류. 후순위 조건으로 배치
                 return 0;
             }
 
@@ -296,7 +296,7 @@
         */
 
         static class CustomScanner {
-            private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             private StringTokenizer st;
 
             String next() throws IOException {
@@ -334,22 +334,22 @@
         static int[][] dp = new int[101][100001];
 
         public static void main(String[] args) throws IOException {
-            CustomScanner sc = new CustomScanner();
+            CustomScanner cs = new CustomScanner();
 
-            n = sc.nextInt();
-            k = sc.nextInt();
+            n = cs.nextInt();
+            k = cs.nextInt();
 
             for (int i = 0; i < n; i++) {
-                w[i] = sc.nextInt();
-                v[i] = sc.nextInt();
+                w[i] = cs.nextInt();
+                v[i] = cs.nextInt();
             }
 
             for (int idx = n - 1; idx >= 0; idx--) {
                 for (int weight = k; weight >= 0; weight--) {
-                    // 1. 해당 idx에서 보석을 수집하지 않는다고 가정, dp[idx + 1]의 값을 가져옴
+                    // 1. 우선 해당 idx에서 보석을 수집하지 않는다고 가정 후, dp[idx + 1]의 값과 비교
                     dp[idx][weight] = Math.max(dp[idx][weight], dp[idx + 1][weight]);
 
-                    // 2. 무게를 버틸 수 있어 수집할 수 있다면, idx에서 수집하는 것으로 dp[idx] 변경
+                    // 2. 무게를 버틸 수 있어 수집할 수 있다면, 수집 완료한 dp[idx + 1][weight + w[idx]] + v[idx]값과 현재 dp[idx]값 비교
                     if (weight + w[idx] <= k) {
                         dp[idx][weight] = Math.max(dp[idx][weight], dp[idx + 1][weight + w[idx]] + v[idx]);
                     }
@@ -360,7 +360,7 @@
         }
 
         static class CustomScanner {
-            private final BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
             private StringTokenizer st;
 
             String next() throws IOException {
@@ -387,4 +387,69 @@
     ```
 <br><br>
 
-- BOJ 2240 자두나무 : boolean까지 생각하는 3차원 DP. 바텀업, 탑다운 둘 다 괜찮은 흐름
+- BOJ 2240 자두나무 : boolean까지 생각하는 3차원 DP
+    ```java
+    import java.io.BufferedReader;
+    import java.io.IOException;
+    import java.io.InputStreamReader;
+    import java.util.StringTokenizer;
+
+    public class Main {
+        static int t, w;
+        static int[] a = new int[1001];
+        static int[][][] dp = new int[1001][31][2];
+
+        public static void main(String[] args) throws IOException {
+            CustomScanner cs = new CustomScanner();
+
+            t = cs.nextInt();
+            w = cs.nextInt();
+
+            for (int i = 0; i < t; i++) {
+                a[i] = cs.nextInt();
+            }
+
+            // 시간, 이동 횟수, 서있는 나무 위치
+            for (int idx = t - 1; idx >= 0; idx--) {
+                for (int cnt = w; cnt >= 0; cnt--) {
+                    for (int tree = 0; tree < 2; tree++) {
+                        dp[idx][cnt][tree] = Math.max(dp[idx][cnt][tree], dp[idx + 1][cnt][tree]);
+
+                        if (cnt >= 1) {
+                            dp[idx][cnt][tree] = Math.max(dp[idx][cnt][tree], dp[idx + 1][cnt - 1][tree ^ 1]);
+                        }
+
+                        dp[idx][cnt][tree] += (tree == a[idx] - 1 ? 1 : 0);
+                    }
+                }
+            }
+
+            System.out.println(Math.max(dp[0][w][0], dp[0][w - 1][1]));
+        }
+
+        static class CustomScanner {
+            private BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+            private StringTokenizer st;
+
+            String next() throws IOException {
+                while (st == null || !st.hasMoreTokens()) {
+                    String line = br.readLine();
+
+                    if (line.isEmpty()) {
+                        continue;
+                    }
+
+                    st = new StringTokenizer(line);
+                }
+
+                return st.nextToken();
+            }
+
+            Integer nextInt() throws IOException {
+                String line = next();
+
+                return Integer.parseInt(line);
+            }
+        }
+    }
+    ```

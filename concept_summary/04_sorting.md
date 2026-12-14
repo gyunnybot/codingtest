@@ -1,10 +1,10 @@
 # 정렬
 
-코테는 그냥 sort쓰면 된다.
+코테에서는 그냥 sort쓰면 된다.
 
-일반 배열 []에서 new int[100001];처럼 미리 하드코딩된 배열에 값 입력 후 정렬 시 sort(arr, 0, n)으로 범위 지정 필수
+일반 배열 []에서 new int[100001];처럼 배열 정의해놓고 값 입력 후 정렬 시 sort(arr, 0, n)으로 범위 지정 필수
 
-양수만 받는 경우 문제가 될 수 있다. 코드 다 짜놓고 결과가 0 0 0 0 0... 이렇게 나온다.
+양수만 받는 경우 문제가 될 수 있다. 코드 다 짜놓고 결과가 0 0 0 0 0... 이렇게 나오는 경우를 많이 겪어봤잖아요.
 
 <br>
 
@@ -17,11 +17,11 @@ List 컬랙션 배열 : **Collections.sort(arr.subList(0, n));**
 <br>
 
 ### reverseOrder()
-일반 [] 배열도 **래퍼(Integer 등) 타입으로 정의되었다면**, Collections.reverseOrder()를 두 번째 인자(범위 정렬일 시 네 번째 인자)로 추가해서 역정렬을 진행할 수 있다. 그러나 원시 타입은 사용할 수 없다. 원시 타입은 커스텀 구현, 정렬 조건 불가능
+일반 [] 배열도 **래퍼(Integer 등) 타입으로 정의되었다면**, Collections.reverseOrder()를 두 번째 인자(범위 정렬일 시 네 번째 인자)로 추가해서 역정렬을 진행할 수 있다. 그러나 원시 타입은 사용할 수 없다. 원시 타입은 정렬 조건 불가능
 
 ```java
 public static void main(String[] args) throws IOException {
-    Integer[] arr = new Integer[11]; // 일반 [] 배열이지만 래퍼형
+    Integer[] arr = new Integer[11]; // 일반 [] 배열이지만 래퍼형이라면 정렬 가능
 
     arr[0] = 1;
     arr[1] = 4;
@@ -68,7 +68,9 @@ class Pair implements Comparable<Pair> {
 
 Comparable, Comparator 차이 :
 
-	Comparable은 클래스의 기본 정렬 설정이다. compareTo를 재정의한다. Comparator는 sort 메서드에 인자로 들어가는 클래스다. compare 메서드를 재정의한다.
+	Comparable은 클래스의 기본 정렬 설정이다. compareTo를 재정의한다.
+
+	Comparator는 sort 메서드에 인자로 들어가는 클래스다. compare 메서드를 재정의한다.
 
 실전에서는 **sort의 두 번째 파라미터 자리에 람다 표현식으로 Comparator를 직접 구현하는 것을 기본**으로 한다.
 
@@ -84,7 +86,7 @@ Comparable, Comparator 차이 :
 for (int i = 0; i < n; i++) {
 	int minIdx = i;
 	
-	for(int j = i + 1; j < n; j++) {
+	for (int j = i + 1; j < n; j++) {
 		if (a[j] < a[minIdx]) { // 현재 값이 minIdx의 것보다 작다면 현재 idx가 minIdx
 			minIdx = j;
 		}
@@ -105,13 +107,13 @@ for (int i = 1; i < n; i++) {
     int key = a[i]; // 현재 삽입될 숫자를 key 변수에 복사
     int j = i - 1;
 
-    // 현재 선택된 key가 이전 원소보다 작다면, 이전 원소를 뒤로 한 칸 이동
+    // 현재 선택된 key가 이전 원소보다 작다면, 해당되는 이전 원소까지 뒤로 한 칸씩 이동
     while (j >= 0 && a[j] > key) {
         a[j + 1] = a[j];
         j--;
     }
 
-    // j가 멈춘 지점 바로 뒤에 key를 삽입
+    // j가 멈춘 지점 바로 뒤에 key 삽입
     a[j + 1] = key;
 }
 ```

@@ -13,7 +13,9 @@ n 이하의 자연수 중 중복 없이 m개의 숫자 뽑기. 호출은 combina
 void combination(int start) {
     if (arrayList.size() == m) {
         for (int num : arrayList) {
-            sb.append(num).append(" "); // static StringBuilder sb가 있다고 가정. 반드시 sb로 합친 후 sb.toString().sout()
+            // static StringBuilder sb가 이미 있다고 가정
+            // 반드시 sb로 합친 후 sb.toString().sout() 필수
+            sb.append(num).append(" ");
         }
 
         sb.append("\n");
@@ -37,7 +39,7 @@ void combination(int start) {
 }
 ```
 
-**for 문에서의 i 시작점, combination(value)에서 value에 들어가는 값**에 따라 다양한 조합을 생성할 수 있는데, visited가 필요할 때가 분명 있다. 그냥 기본값으로 정의해두자.
+**for 문에서의 i 시작점, combination(value)에서 value에 들어가는 값**에 따라 다양한 조합을 생성할 수 있는데, visited가 필요할 때가 분명 있다. 안쓰는 백트래킹도 많이 봤는데, 그냥 복잡하게 생각하지말고 기본값으로 정의해두자.
 
 <br>
 
@@ -72,7 +74,7 @@ void combinationIdx(int start) {
 }
 ```
 
-정렬된 조합 결과 목록을 보여주고 싶다면 arr을 먼저 정렬 후 combination 진행
+정렬된 조합 결과 목록을 보여주고 싶다면 arr을 먼저 정렬 후 combination을 진행하면 된다.
 
 <br>
 
