@@ -22,7 +22,7 @@ class Solution {
             max_val = max_val < s ? s : max_val;
         }
                
-        List<Integer> answer = new ArrayList<>(); // 무지성 i: 0->n이 아니라, 조건에 따라 값이 추가되는 상황? ArrayList
+        List<Integer> answer = new ArrayList<>(); // 무지성 i: 0 ~ n이 아닌 조건에 따라 값이 추가되는 상황? ArrayList
                
         for(int i = 0; i < 3; i++) {
             if(max_val == score[i]) {

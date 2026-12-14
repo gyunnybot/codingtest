@@ -21,11 +21,11 @@ class Solution {
             Map<Integer, Integer> temp = genres_idx_cnt.get(genres[i]);
 
             if (temp == null) {
-                temp = new TreeMap<>(); // 재생 횟수, 인덱스 낮은 순
-                genres_idx_cnt.put(genres[i], temp);
+                temp = new TreeMap<>(); // 인덱스별 재생 횟수, 인덱스 낮은 순 (오름차순)
+                genres_idx_cnt.put(genres[i], temp); // String Key 하나에 Map 하나
             }
 
-            temp.put(i, plays[i]);
+            temp.put(i, plays[i]); // 하나의 Map에 여러 엔트리가 들어갈 수 있다.
         }
 
         while (!genres_total.isEmpty()) {
@@ -65,4 +65,4 @@ class Solution {
     }
 }
 
-// map.get(key), map.remove(key), map.containsKey(key): map은 key가 필요해
+// map.get(key), map.remove(key), map.containsKey(key): map은 key가 필요하다

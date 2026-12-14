@@ -1,7 +1,6 @@
 class Solution {
     public int solution(int[][] sizes) {
         int answer = 0;
-
         int row_max = -1;
         int col_max = -1;
 

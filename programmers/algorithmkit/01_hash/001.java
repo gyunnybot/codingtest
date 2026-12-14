@@ -21,9 +21,7 @@ class Solution {
 
         for (Map.Entry<String, Integer> entry : mp.entrySet()) {
             if (entry.getValue() != 0) {
-                answer = entry.getKey();
-
-                break;
+                return entry.getKey();
             }
         }
 
